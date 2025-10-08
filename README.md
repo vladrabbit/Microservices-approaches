@@ -240,20 +240,34 @@
 
 - Хосты
   - CPU (средняя загрузка за 5m):
+    ```bash
     1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))
+    ```
   - Память (использовано):
+    ```bash
     (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes
+    ```
   - Диск (занятое пространство):
+    ```bash
     1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"})
+    ```
   - Сеть (входящий трафик, bytes/s):
+    ```bash
     rate(node_network_receive_bytes_total{device!="lo"}[5m])
+    ```
 - Cервисы/поды
   - CPU сервиса (к сумме по контейнерам):
+    ```bash
     sum by (namespace, pod, container) (rate(container_cpu_usage_seconds_total{image!=""}[5m]))
+    ```
   - Память сервиса:
+    ```bash
     sum by (namespace, pod, container) (container_memory_working_set_bytes{image!=""})
+    ```
   - Ошибки HTTP 5xx:
+    ```bash
     sum by (service) (rate(http_requests_total{code=~"5.."}[5m]))
+    ``` 
 
 #### Обоснование выбора Prometheus + Grafana
 
